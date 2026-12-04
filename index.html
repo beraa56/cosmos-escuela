@@ -1711,6 +1711,45 @@ main > section.sec.manifesto{padding-block:56px 52px !important}
 .eh-close em{color:var(--accent)}
 @media (max-width:600px){.eh-row li{padding:8px 13px;font-size:11.5px}.eh-legend{flex-direction:column;align-items:center}}
 [hidden]{display:none !important}
+/* Workshops: un bloque grande para cada uno, con foto protagonista */
+.wcovers.wf-list{grid-template-columns:1fr;gap:clamp(70px,9vw,120px);max-width:none}
+.wf-list .wcover.wf{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center}
+.wf-list .wf-rev .wf-media{order:2}
+.wf-list .wcover.wf.wf-rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.wf-list .wf-media .wc-img,.wf-list .wf-media .wc-img.wc-ba{aspect-ratio:5/4 !important;margin:11px !important;width:auto !important;max-height:none !important}
+.wf-list .wc-pal .pal-ph{background-position:55% 35%}
+.wf-list .wc-mock .mk-card .mk-tab{top:50%;transform:translate(-50%,-50%) scale(.6) !important}
+.wf-list .wcover:hover .wc-mock .mk-card .mk-tab,.wf-list .wcover.tch .wc-mock .mk-card .mk-tab{transform:translate(-50%,-52%) scale(.615) !important}
+.wf-list .wc-mock .mk-card .mk-sheet{transform:translate(-50%,-50%) rotate(-9deg) scale(.62) !important}
+.wf-list .pal-col{top:30px;left:30px;gap:12px}
+.wf-body{display:flex;flex-direction:column;gap:14px;color:var(--ink)}
+.wf-chips{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wf-online{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.wf-online::before{content:"";width:8px;height:8px;border-radius:50%;background:#E0533A;box-shadow:0 0 0 3px rgba(224,83,58,.3)}
+.wf-dias{margin:6px 0 0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wf-body h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(30px,3.3vw,44px);line-height:1.1;color:var(--ink);transition:color .3s}
+.wf-body h3 em{color:var(--accent)}
+.wf-body .soft{margin:0;font-size:18px}
+.wf-meta{list-style:none;margin:6px 0 8px;padding:18px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.wf-meta li{display:flex;align-items:center;gap:10px;font-size:15.5px;line-height:1.35;color:var(--text-2)}
+.wf-meta svg{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.wf-btn{align-self:flex-start;min-height:54px;padding:0 36px;font-size:14px}
+a.wcover.wf:hover .wf-btn{background:var(--btn);color:#fff}
+a.wcover.wf:hover h3{color:var(--btn)}
+@media (max-width:900px){
+  .wf-list .wcover.wf{grid-template-columns:1fr;gap:26px;max-width:620px;margin:0 auto}
+  .wf-list .wf-rev .wf-media{order:0}
+  .wf-list .wcover.wf.wf-rev{grid-template-columns:1fr}
+  .wf-list .wc-mock .mk-card .mk-tab{transform:translate(-50%,-50%) scale(.48) !important}
+  .wf-meta{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .wf-list .wf-media .wc-img,.wf-list .wf-media .wc-img.wc-ba{aspect-ratio:auto !important;height:calc((100vw - var(--gl,20px) - var(--gr,20px) - 22px) * 1.05) !important}
+  .wf-list .wc-mock .mk-card .mk-tab{transform:translate(-50%,-50%) scale(.42) !important}
+  .wf-list .wc-mock .mk-card .mk-sheet{transform:translate(-50%,-50%) rotate(-9deg) scale(.45) !important}
+  .wf-meta{grid-template-columns:1fr;gap:10px}
+  .wf-btn{width:100%}
+}
 </style>
 
 <nav class="nav" aria-label="Páginas">
@@ -1827,22 +1866,28 @@ main > section.sec.manifesto{padding-block:56px 52px !important}
 <section class="sec" data-anchor="partir">
   <div class="wrap">
     <div class="head">
-      <p class="label">Workshops · Acción rápida</p>
+      <p class="label">Workshops online · Acción rápida</p>
       <h2>¿Por dónde quieres <em>partir?</em></h2>
-      <p class="soft">En 2 o 3 días resuelves algo concreto y te llevas un resultado que usas de inmediato.</p>
+      <p class="soft">Workshops online y en vivo por Zoom, desde tu casa. En 2 o 3 días resuelves algo concreto y te llevas un resultado que usas de inmediato.</p>
     </div>
-    <div class="wcovers">
-      <a class="wcover" href="#workshop-color">
-        <p class="wc-top">Workshop <span class="area a-foto">Fotografía</span></p>
+    <div class="wcovers wf-list">
+      <a class="wcover wf" href="#workshop-color">
+        <div class="wf-media">
         <div class="wc-img wc-pal"><div class="pal-ph" style="background-image:url('fotos/workshop-color.jpg')"></div><div class="pal-col" aria-hidden="true"><div class="pal-sw" style="--c:#B4B2AA;--t:#3A3631"></div><div class="pal-sw" style="--c:#C9A043;--t:#3A2E18"></div><div class="pal-sw" style="--c:#6E4A38;--t:#F3E9DC"></div><div class="pal-sw" style="--c:#55543A;--t:#F3E9DC"></div></div>
           
         </div>
-        <div class="wc-txt"><p class="wc-label">3 días <i>·</i> Todos los niveles</p><h3>Construye una paleta de color <em>que transmita una emoción</em></h3></div>
-        <p class="soft">Elige una emoción, construye su paleta desde la locación y llévala a una foto real.</p>
-        <span class="more">Quiero saber más →</span>
+        </div>
+        <div class="wf-body">
+          <p class="wf-chips"><span class="area a-foto">Fotografía</span><span class="wf-online">Online · En vivo</span></p>
+          <p class="wf-dias">Workshop de 3 días</p>
+          <h3>Construye una paleta de color <em>que transmita una emoción</em></h3>
+          <p class="soft">Elige una emoción, construye su paleta desde la locación y llévala a una foto real.</p>
+          <ul class="wf-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>3 clases en vivo por Zoom</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>2 horas cada clase</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M10 10l5 3-5 3z"/></svg><span>Grabaciones por 1 mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4M10 19v-8M15 19v-11M20 19V5"/></svg><span>Todos los niveles</span></li></ul>
+          <span class="btn wf-btn">Ver el workshop</span>
+        </div>
       </a>
-      <div class="wcover">
-        <p class="wc-top">Workshop <span class="area a-edi">Edición</span></p>
+      <div class="wcover wf wf-rev">
+        <div class="wf-media">
         <div class="wc-img wc-ba ba" style="--pos:50%">
           <img src="fotos/antes.jpg" alt="Foto antes de editar" loading="lazy" class="ba-img">
           <img src="fotos/despues.jpg" alt="La misma foto después de editar" loading="lazy" class="ba-img ba-after">
@@ -1851,12 +1896,18 @@ main > section.sec.manifesto{padding-block:56px 52px !important}
           <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después" id="ba-inicio">
           
         </div>
-        <a class="wc-txt" href="#workshop-edicion"><p class="wc-label">3 días <i>·</i> Todos los niveles</p><h3>Simplifica tu edición <em>Fine Art</em></h3></a>
-        <p class="soft">Pasos simples para editar sin complicarte, aplicados en tus propias fotos. Desliza la foto para ver el antes y después.</p>
-        <a class="more" href="#workshop-edicion">Quiero saber más →</a>
+        </div>
+        <div class="wf-body">
+          <p class="wf-chips"><span class="area a-edi">Edición</span><span class="wf-online">Online · En vivo</span></p>
+          <p class="wf-dias">Workshop de 3 días</p>
+          <h3>Simplifica tu edición <em>Fine Art</em></h3>
+          <p class="soft">Pasos simples para editar sin complicarte, aplicados en tus propias fotos. Desliza la foto para ver el antes y después.</p>
+          <ul class="wf-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>3 clases en vivo por Zoom</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9v6h3M14 15v-4m0 1.5c.5-1 1.5-1.5 2.5-1.5"/></svg><span>Con Lightroom Classic</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M10 10l5 3-5 3z"/></svg><span>Grabaciones por 1 mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4M10 19v-8M15 19v-11M20 19V5"/></svg><span>Todos los niveles</span></li></ul>
+          <a class="btn wf-btn" href="#workshop-edicion">Ver el workshop</a>
+        </div>
       </div>
-      <a class="wcover" href="#workshop-guia">
-        <p class="wc-top">Workshop <span class="area a-prod">Producción</span></p>
+      <a class="wcover wf" href="#workshop-guia">
+        <div class="wf-media">
         <div class="wc-img wc-mock">
           <div class="mk mk-card" aria-hidden="true"><div class="mk-sheet"><div class="mk-pg"><p class="mk-h mk-scr">Índice</p><div class="mk-toc"><span><i style="width:55%"></i><b>03</b></span><span><i style="width:68%"></i><b>05</b></span><span><i style="width:48%"></i><b>07</b></span><span><i style="width:62%"></i><b>09</b></span><span><i style="width:52%"></i><b>11</b></span><span><i style="width:70%"></i><b>13</b></span><span><i style="width:45%"></i><b>15</b></span><span><i style="width:58%"></i><b>17</b></span></div></div><div class="mk-pg"><img src="fotos/s1-03.jpg" alt=""><p class="mk-h">Bienvenida</p><div class="mk-tx"><i style="width:96%"></i><i style="width:88%"></i><i style="width:92%"></i><i style="width:60%"></i></div></div><div class="mk-pg"><p class="mk-h">Antes de la sesión</p><div class="mk-tx"><i style="width:94%"></i><i style="width:90%"></i><i style="width:96%"></i><i style="width:70%"></i><i style="width:0%"></i><i style="width:92%"></i><i style="width:86%"></i><i style="width:94%"></i><i style="width:50%"></i></div><img class="mk-pol" src="fotos/bernardita.jpg" alt=""></div><div class="mk-pg mk-pg-full"><img class="mk-full" src="fotos/s2-04.jpg" alt=""></div><div class="mk-pg"><p class="mk-h">¿Qué ropa usar?</p><div class="mk-sw"><i style="--c:#ECE6DC"></i><i style="--c:#D8C7B0"></i><i style="--c:#B79B7C"></i><i style="--c:#8E9188"></i><i style="--c:#C98B4E"></i><i style="--c:#7D8FA3"></i></div><div class="mk-tx"><i style="width:90%"></i><i style="width:84%"></i><i style="width:60%"></i></div></div><div class="mk-pg"><div class="mk-two"><img src="fotos/s3-02.jpg" alt=""><img src="fotos/s3-05.jpg" alt=""></div><p class="mk-h">La locación</p><div class="mk-tx"><i style="width:92%"></i><i style="width:80%"></i></div></div><div class="mk-pg"><p class="mk-h">Durante la sesión</p><div class="mk-tx"><i style="width:92%"></i><i style="width:96%"></i><i style="width:88%"></i><i style="width:70%"></i><i style="width:0%"></i><i style="width:94%"></i><i style="width:90%"></i><i style="width:62%"></i></div><img src="fotos/s2-07.jpg" alt=""></div><div class="mk-pg mk-pg-full"><img class="mk-full" src="fotos/s4-05.jpg" alt=""></div><div class="mk-pg"><p class="mk-h">La entrega</p><ol class="mk-steps"><li><b>01</b><div class="mk-tx"><i style="width:80%"></i><i style="width:60%"></i></div></li><li><b>02</b><div class="mk-tx"><i style="width:86%"></i><i style="width:50%"></i></div></li><li><b>03</b><div class="mk-tx"><i style="width:76%"></i><i style="width:64%"></i></div></li></ol></div><div class="mk-pg"><img src="fotos/s1-06.jpg" alt=""><p class="mk-h">Preguntas frecuentes</p><div class="mk-tx"><i style="width:94%"></i><i style="width:86%"></i><i style="width:90%"></i><i style="width:58%"></i></div></div><div class="mk-pg"><p class="mk-h">Paleta de colores</p><div class="mk-pal"><i style="--c:#D8C7B0"></i><i style="--c:#9C7A5E"></i><i style="--c:#C9AE8F"></i><i style="--c:#8B918A"></i></div><div class="mk-tx"><i style="width:88%"></i><i style="width:70%"></i></div></div><div class="mk-pg mk-pg-full"><img class="mk-full" src="fotos/s3-07.jpg" alt=""></div></div><div class="mk-tab"><div class="mk-scr-in">
         <img class="mk-logo" src="fotos/logo-b.png" alt="">
@@ -1869,9 +1920,15 @@ main > section.sec.manifesto{padding-block:56px 52px !important}
       </div></div></div>
           
         </div>
-        <div class="wc-txt"><p class="wc-label">2 días <i>·</i> Todos los niveles</p><h3>Diseña una guía de bienvenida <em>para tus clientes</em></h3></div>
-        <p class="soft">Crea la guía que prepara a tus clientes antes de cada sesión.</p>
-        <span class="more">Quiero saber más →</span>
+        </div>
+        <div class="wf-body">
+          <p class="wf-chips"><span class="area a-prod">Producción</span><span class="wf-online">Online · En vivo</span></p>
+          <p class="wf-dias">Workshop de 2 días</p>
+          <h3>Diseña una guía de bienvenida <em>para tus clientes</em></h3>
+          <p class="soft">Crea la guía que prepara a tus clientes antes de cada sesión.</p>
+          <ul class="wf-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>2 clases en vivo por Zoom</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>2 horas cada clase</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M10 10l5 3-5 3z"/></svg><span>Grabaciones por 1 mes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4M10 19v-8M15 19v-11M20 19V5"/></svg><span>Todos los niveles</span></li></ul>
+          <span class="btn wf-btn">Ver el workshop</span>
+        </div>
       </a>
     </div>
   </div>
